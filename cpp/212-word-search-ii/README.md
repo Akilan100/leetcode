@@ -1,6 +1,6 @@
 # 212. Word Search II
 
-- **Difficulty**: Hard
+- **Difficulty**: Medium
 - **Language**: C++
 - **Verdict**: Accepted (2/2 test cases passed)
 - **Runtime**: 0 ms (Beats None%)
@@ -8,37 +8,38 @@
 - **Date**: 2026-11-28
 
 ## Visual Verification (Gemini 3.8 Flash High)
-- **Stage 1 (Day Starter)**: **PASS**: The user profile avatar (circle with "A") confirms an active login, and the Monaco code editor is loaded with the C++ solution template.
-- **Stage 2 (Test Cases)**: **PASS**: Both sample test cases (Case 1 and Case 2) show green checkmarks with an "Accepted" status.
-- **Stage 3 (Verdict)**: **PASS**: The submission verdict is 'Accepted' with 65/65 test cases passed, showing the submission details and code snippet clearly.
+- **Stage 1 (Day Starter)**: **PASS**: The user profile avatar is visible in the top-right header, and the Monaco code editor is properly loaded with line 1 active.
+- **Stage 2 (Test Cases)**: PASS: All sample test cases passed with green checkmarks and an Accepted status.
+- **Stage 3 (Verdict)**: **PASS**: The submission verdict is Accepted with 65/65 test cases passed, and complete runtime and memory details are visible.
 
 ## Problem Summary
-Given an m x n board&nbsp;of characters and a list of strings words, return all words on the board.
+Given an m x n board of characters and a list of strings words, return all words on the board.
 
 Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once in a word.
 
-&nbsp;
+ 
+
 Example 1:
 
-
-Input: board = [[&quot;o&quot;,&quot;a&quot;,&quot;a&quot;,&quot;n&quot;],[&quot;e&quot;,&quot;t&quot;,&quot;a&quot;,&quot;e&quot;],[&quot;i&quot;,&quot;h&quot;,&quot;k&quot;,&quot;r&quot;],[&quot;i&quot;,&quot;f&quot;,&quot;l&quot;,&quot;v&quot;]], words = [&quot;oath&quot;,&quot;pea&quot;,&quot;eat&quot;,&quot;rain&quot;]
-Output: [&quot;eat&quot;,&quot;oath&quot;]
+Input: board = [["o","a","a","n"],["e","t","a","e"],["i","h","k","r"],["i","f","l","v"]], words = ["oath","pea","eat","rain"]
+Output: ["eat","oath"]
 
 
 Example 2:
 
-
-Input: board = [[&quot;a&quot;,&quot;b&quot;],[&quot;c&quot;,&quot;d&quot;]], words = [&quot;abcb&quot;]
+Input: board = [["a","b"],["c","d"]], words = ["abcb"]
 Output: []
 
 
-&nbsp;
+ 
+
 Constraints:
 
-
-	m == board.length
-	n == board[i].length
-	1 &lt;= m, n &lt;= 12
-	board[i][j] is a lowercase English letter.
-	1 &lt;= words.length &lt;= 3 * 104
-	1 &lt;...
+m == board.length
+n == board[i].length
+1 <= m, n <= 12
+board[i][j] is a lowercase English letter.
+1 <= words.length <= 3 * 104
+1 <= words[i].length <= 10
+words[i] consists of lowercase English letters.
+All the strings of words are unique....
