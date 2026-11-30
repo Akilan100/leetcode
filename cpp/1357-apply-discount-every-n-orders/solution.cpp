@@ -1,4 +1,5 @@
 #include <vector>
+#include <unordered_map>
 
 using namespace std;
 
@@ -6,28 +7,26 @@ class Cashier {
 private:
     int n;
     int discount;
-    int customer_count;
-    int price_map[201];
+    int count;
+    unordered_map<int, int> price_map;
 
 public:
-    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) 
-        : n(n), discount(discount), customer_count(0) {
-        for (int i = 0; i < 201; ++i) {
-            price_map[i] = 0;
-        }
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices)
+        : n(n), discount(discount), count(0) {
         for (size_t i = 0; i < products.size(); ++i) {
             price_map[products[i]] = prices[i];
         }
     }
     
     double getBill(vector<int> product, vector<int> amount) {
-        customer_count++;
+        count++;
         double total = 0;
         for (size_t i = 0; i < product.size(); ++i) {
-            total += (double)amount[i] * price_map[product[i]];
+            total += price_map[product[i]] * amount[i];
         }
-        if (customer_count % n == 0) {
-            total = total * (100.0 - discount) / 100.0;
+        if (count == n) {
+            count = 0;
+            total = total * (100 - discount) / 100.0;
         }
         return total;
     }
