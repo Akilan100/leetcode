@@ -9,9 +9,9 @@ MB
 - **Date**: 2026-12-03
 
 ## Visual Verification (Gemini 3.8 Flash High)
-- **Stage 1 (Day Starter)**: PASS. The user profile avatar is visible in the top right and the Monaco code editor is fully loaded with C++ code.
-- **Stage 2 (Test Cases)**: PASS. The test results show "Accepted" with green checkmarks for both Case 1 and Case 2.
-- **Stage 3 (Verdict)**: PASS. The submission verdict is 'Accepted' with all 18 test cases passed and execution details clearly visible.
+- **Stage 1 (Day Starter)**: PASS: The user profile avatar is signed in with the letter 'A' and the Monaco code editor is fully loaded with C++ syntax highlighted code.
+- **Stage 2 (Test Cases)**: PASS. Both Case 1 and Case 2 show green checkmarks with an "Accepted" status and 0 ms runtime.
+- **Stage 3 (Verdict)**: PASS: The submission shows a verified 'Accepted' verdict with 18/18 test cases passed and detailed runtime and memory metrics visible.
 
 ## Problem Summary
 There are n items each belonging to zero or one of m groups where group[i] is the group that the i-th item belongs to and it's equal to -1 if the i-th item belongs to no group. The items and the groups are zero indexed. A group can have no item belonging to it.
