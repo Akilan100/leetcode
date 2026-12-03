@@ -3,9 +3,8 @@
 - **Difficulty**: Hard
 - **Language**: C++
 - **Verdict**: Accepted (18/18 test cases passed)
-- **Runtime**: 163ms (Beats 54.02%)
-- **Memory**: 53.28
-MB
+- **Runtime**: 61 ms (Beats 54.02%)
+- **Memory**: 53.28 MB
 - **Date**: 2026-12-03
 
 ## Visual Verification (Gemini 3.8 Flash High)
