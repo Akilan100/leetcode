@@ -14,60 +14,65 @@ public:
         }
 
         vector<vector<int>> itemGraph(n);
-        vector<int> itemInDegree(n, 0);
+        vector<int> itemIndegree(n, 0);
         vector<vector<int>> groupGraph(groupId);
-        vector<int> groupInDegree(groupId, 0);
+        vector<int> groupIndegree(groupId, 0);
 
         for (int i = 0; i < n; ++i) {
             int currGroup = group[i];
             for (int prev : beforeItems[i]) {
                 int prevGroup = group[prev];
-                if (prevGroup == currGroup) {
-                    itemGraph[prev].push_back(i);
-                    itemInDegree[i]++;
-                } else {
+                itemGraph[prev].push_back(i);
+                itemIndegree[i]++;
+                
+                if (currGroup != prevGroup) {
                     groupGraph[prevGroup].push_back(currGroup);
-                    groupInDegree[currGroup]++;
+                    groupIndegree[currGroup]++;
                 }
             }
         }
 
-        auto topoSort = [](int size, const vector<vector<int>>& graph, vector<int>& inDegree) {
-            vector<int> order;
+        auto topoSort = [](int numNodes, const vector<vector<int>>& graph, vector<int>& indegree) {
             queue<int> q;
-            for (int i = 0; i < size; ++i) {
-                if (inDegree[i] == 0) {
+            for (int i = 0; i < numNodes; ++i) {
+                if (indegree[i] == 0) {
                     q.push(i);
                 }
             }
+
+            vector<int> order;
             while (!q.empty()) {
                 int u = q.front();
                 q.pop();
                 order.push_back(u);
+
                 for (int v : graph[u]) {
-                    if (--inDegree[v] == 0) {
+                    if (--indegree[v] == 0) {
                         q.push(v);
                     }
                 }
             }
-            if (order.size() == size) return order;
+
+            if (order.size() == numNodes) {
+                return order;
+            }
             return vector<int>();
         };
 
-        vector<int> sortedGroups = topoSort(groupId, groupGraph, groupInDegree);
-        if (sortedGroups.empty()) return {};
+        vector<int> itemOrder = topoSort(n, itemGraph, itemIndegree);
+        if (itemOrder.empty()) return {};
 
-        vector<int> sortedItems = topoSort(n, itemGraph, itemInDegree);
-        if (sortedItems.empty()) return {};
+        vector<int> groupOrder = topoSort(groupId, groupGraph, groupIndegree);
+        if (groupOrder.empty()) return {};
 
-        vector<vector<int>> itemsPerGroup(groupId);
-        for (int item : sortedItems) {
-            itemsPerGroup[group[item]].push_back(item);
+        vector<vector<int>> itemsInGroup(groupId);
+        for (int item : itemOrder) {
+            itemsInGroup[group[item]].push_back(item);
         }
 
         vector<int> result;
-        for (int g : sortedGroups) {
-            for (int item : itemsPerGroup[g]) {
+        for (int g : groupOrder) {
+            for (int item : itemsInGroup[g]) {
                 result.push_back(item);
             }
         }
