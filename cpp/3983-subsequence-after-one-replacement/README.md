@@ -3,16 +3,16 @@
 - **Difficulty**: Medium
 - **Language**: C++
 - **Verdict**: Accepted (1000/1000 test cases passed)
-- **Runtime**: 35
-ms (Beats 22.94%)
-- **Memory**: 45.87
+- **Runtime**: 26
+ms (Beats 60.00%)
+- **Memory**: 43.46
 MB
 - **Date**: 2026-12-11
 
 ## Visual Verification (Hermes Codex GPT-6 Luna)
-- **Stage 1 (Day Starter)**: PASS — The profile avatar indicates a logged-in user, and the Monaco code editor is loaded.
-- **Stage 2 (Test Cases)**: PASS — The test result shows Accepted, with green checkmarks for Cases 1 and 2.
-- **Stage 3 (Verdict)**: PASS — The official verdict is Accepted, with 1000/1000 test cases passed and runtime and memory details visible.
+- **Stage 1 (Day Starter)**: PASS — The user avatar is visible, and the Monaco code editor is loaded.
+- **Stage 2 (Test Cases)**: PASS — The result is Accepted, and both sample cases show green checkmarks.
+- **Stage 3 (Verdict)**: PASS — The official submission is Accepted, with 1000/1000 test cases passed and the verdict details visible.
 
 ## Problem Summary
 You are given two strings s and t consisting of lowercase English letters.
